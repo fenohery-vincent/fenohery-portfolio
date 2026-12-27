@@ -50,7 +50,11 @@ function Navbar() {
       transition={{ duration: 0.5 }}
     >
       <a href="#home" className="brand">
-        <span className="brand-logo">{profile.initials}</span>
+        <span className="brand-logo">
+          <img src={`${import.meta.env.BASE_URL}${profile.brandLogo}`}
+    alt="FV logo"
+  />
+        </span>
         <span>
           <strong className="brand-name">{profile.name}</strong>
           <small className="brand-subtitle">{profile.subtitle}</small>

@@ -1,11 +1,17 @@
+
 export const profile = {
   name: 'Fenohery Vincent',
   subtitle: 'Gap Year Student',
   initials: 'FV',
-  // Replace these placeholders with your own words
-  professions: ['Student', 'English Teacher'],
-  intro:
-    'Write 2 or 3 sentences here: who you are, what you are learning and what you hope to achieve.',
+
+  //Personal images
+  brandLogo: 'images/brand/FV.jpg',
+  photo: 'images/profile/me.jpg',
+
+  professions: ['Computer Science Student', 'English Volunteering Teacher'],
+
+  intro: "I'm Fenohery, a gap-year student from Madagascar passionate about technology, personal growth, and continuous learning. I'm currently learning web development through The Odin Project while gaining new experiences through volunteering and exploring different cultures. My goal is to pursue Computer Science, strengthen my technical skills, and build meaningful digital experiences that make a difference.",
+
   // Leave empty until public/resume.pdf exists, then write 'resume.pdf'
   resumeFile: '',
 }

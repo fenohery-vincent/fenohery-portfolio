@@ -9,7 +9,6 @@ import {
 import { ArrowUpRight, Download } from 'lucide-react'
 import Typewriter from '../components/Typewriter'
 import { profile } from '../data/portfolio'
-import portrait from '../assets/portrait.svg'
 import './Hero.css'
 
 // Items appear one after another
@@ -96,7 +95,8 @@ function Hero() {
             onPointerMove={handleMove}
             onPointerLeave={resetTilt}
           >
-            <img src={portrait} alt="Portrait of Fenohery (placeholder)" />
+            <img src={`${import.meta.env.BASE_URL}${profile.photo}`}
+  alt='Portrait of Fenohery Vincent'/>
           </motion.div>
         </motion.div>
       </motion.div>
