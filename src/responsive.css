@@ -1,0 +1,53 @@
+/* No sideways scrolling */
+main {
+  overflow-x: clip;
+}
+
+/* Cards never get wider than the screen */
+.education-grid,
+.projects-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+/* Link for keyboard users, visible only when focused */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  background: var(--text);
+  color: var(--bg);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* The mobile menu can scroll on short screens */
+@media (max-width: 1100px) {
+  .nav-links.open {
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .section {
+    padding-block: 3rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+
+  .project-card {
+    padding: 0;
+  }
+
+  .hero-buttons .btn {
+    justify-content: center;
+    width: 100%;
+  }
+}

@@ -1,0 +1,129 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap");
+
+/* ---- Coding style font ---- */
+body {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+h1 {
+  letter-spacing: -0.03em;
+}
+
+/* ---- Menu items grow when you point at them ---- */
+.nav-link {
+  padding-inline: 0.5rem;
+  transition:
+    scale 0.2s,
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  scale: 1.15;
+  background: var(--lavender);
+}
+
+/* ---- Name gets brighter when you click it ---- */
+.brand {
+  transition:
+    filter 1s,
+    text-shadow 1s;
+}
+
+.brand * {
+  transition: color 1s;
+}
+
+.brand:active {
+  filter: brightness(1.3);
+  text-shadow: 0 0 14px var(--violet);
+  transition: none;
+}
+
+.brand:active * {
+  color: var(--violet);
+  transition: none;
+}
+
+.brand:active .brand-logo {
+  box-shadow: 0 0 20px var(--violet);
+}
+
+/* ---- Blocky pixel cursor: dark in light mode ---- */
+:root {
+  --cursor-arrow: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'><path d='M2 2H6V6H10V10H14V14H18V18H22V20H14V22H16V26H18V30H12V26H10V22H8V20H6V24H2Z' fill='%2326214a' stroke='%23ffffff' stroke-width='2'/></svg>")
+    2 2;
+  --cursor-hand: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'><path d='M2 2H6V6H10V10H14V14H18V18H22V20H14V22H16V26H18V30H12V26H10V22H8V20H6V24H2Z' fill='%236d4aff' stroke='%23ffffff' stroke-width='2'/></svg>")
+    2 2;
+  --glow: rgba(60, 40, 140, 0.2);
+}
+
+/* Lighter in dark mode */
+:root[data-theme="dark"] {
+  --cursor-arrow: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'><path d='M2 2H6V6H10V10H14V14H18V18H22V20H14V22H16V26H18V30H12V26H10V22H8V20H6V24H2Z' fill='%23f3f1ff' stroke='%2315132b' stroke-width='2'/></svg>")
+    2 2;
+  --cursor-hand: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'><path d='M2 2H6V6H10V10H14V14H18V18H22V20H14V22H16V26H18V30H12V26H10V22H8V20H6V24H2Z' fill='%23c4b5fd' stroke='%2315132b' stroke-width='2'/></svg>")
+    2 2;
+  --glow: rgba(215, 205, 255, 0.3);
+}
+
+html {
+  cursor: var(--cursor-arrow), auto;
+}
+
+a,
+button,
+label,
+.btn,
+.icon-button {
+  cursor: var(--cursor-hand), pointer;
+}
+
+input,
+textarea {
+  cursor: text;
+}
+
+/* ---- Light that appears over text ---- */
+.cursor-glow {
+  position: fixed;
+  top: -45px;
+  left: -45px;
+  z-index: 30;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+/* ---- Social logo buttons ---- */
+.social-links {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--lavender);
+  color: var(--violet);
+  transition: transform 0.2s;
+}
+
+.social-links a:hover {
+  transform: translateY(-4px) scale(1.1);
+}
+
+/* Keep the hero buttons clickable */
+.hero-buttons {
+  position: relative;
+  z-index: 5;
+}

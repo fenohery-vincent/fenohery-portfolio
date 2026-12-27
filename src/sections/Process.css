@@ -1,0 +1,56 @@
+.process-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 1rem;
+  list-style: none;
+}
+
+/* Make all cards the same height */
+.process-list li,
+.process-list li > div {
+  display: grid;
+}
+
+.process-card {
+  padding: 1.25rem;
+}
+
+.process-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.process-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--lavender);
+  color: var(--violet);
+  transition: transform 0.25s;
+}
+
+.process-card:hover .process-icon {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.process-number {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--violet);
+}
+
+.process-card p {
+  font-size: 0.9rem;
+}
+
+/* Vertical on smaller screens */
+@media (max-width: 900px) {
+  .process-list {
+    grid-auto-flow: row;
+  }
+}

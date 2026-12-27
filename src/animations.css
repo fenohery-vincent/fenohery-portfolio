@@ -1,0 +1,47 @@
+/* Smooth first appearance */
+#root {
+  animation: page-in 0.6s ease;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Smooth theme change and card hover */
+.card {
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s,
+    background-color 0.3s;
+}
+
+.card:hover {
+  box-shadow: 0 18px 50px rgba(124, 92, 250, 0.22);
+}
+
+.btn,
+.icon-button {
+  transition:
+    transform 0.2s,
+    background-color 0.3s,
+    color 0.3s,
+    box-shadow 0.2s;
+}
+
+.btn:not(:disabled):hover,
+.icon-button:hover {
+  box-shadow: 0 8px 24px rgba(124, 92, 250, 0.3);
+}
+
+.icon-button:hover {
+  transform: rotate(10deg);
+}
+
+/* Click feedback */
+.btn:not(:disabled):active,
+.icon-button:active {
+  transform: scale(0.95);
+}

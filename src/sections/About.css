@@ -1,0 +1,17 @@
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.about-text {
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 800px) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

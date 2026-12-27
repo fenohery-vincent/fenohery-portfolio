@@ -1,0 +1,122 @@
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 3rem;
+}
+
+.contact-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+  list-style: none;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-list a:hover {
+  color: var(--violet);
+}
+
+.contact-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--lavender);
+  color: var(--violet);
+  transition: transform 0.25s;
+}
+
+.contact-list li:hover .contact-icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.contact-form:hover {
+  transform: none;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 4px var(--lavender);
+}
+
+.contact-form .btn {
+  justify-content: center;
+}
+
+@media (max-width: 800px) {
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* Glow and movement for contact links */
+.contact-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.35rem 1rem 0.35rem 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  font-weight: 600;
+  transition:
+    transform 0.25s,
+    box-shadow 0.4s,
+    border-color 0.4s;
+}
+
+.contact-pill:hover,
+.contact-pill:focus-visible {
+  transform: translateX(6px);
+  border-color: var(--violet);
+  box-shadow: 0 0 18px rgba(124, 92, 250, 0.45);
+}
+
+.contact-pill:active {
+  transform: translateX(6px) scale(0.95);
+  box-shadow: 0 0 32px var(--violet);
+  transition-duration: 0.1s;
+}
+
+.contact-place {
+  padding-left: calc(0.35rem + 1px);
+}

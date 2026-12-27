@@ -1,0 +1,34 @@
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.education-grid > div {
+  display: grid;
+}
+
+.school-logo {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1rem;
+  border-radius: 18px;
+  background: var(--lavender);
+  color: var(--violet);
+  overflow: hidden;
+}
+
+.school-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.school-period {
+  color: var(--violet);
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-block: 0.5rem 0.25rem;
+}
