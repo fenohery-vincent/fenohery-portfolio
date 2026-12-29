@@ -1,14 +1,17 @@
 import { GraduationCap } from 'lucide-react'
+import { useLanguage } from '../hooks/language'
+import Picture from '../components/Picture'
 import Reveal from '../components/Reveal'
 import { education } from '../data/education'
 import './Education.css'
 
 function Education() {
+  const { t } = useLanguage()
   return (
     <section id="education" className="container section">
       <Reveal>
-        <p className="section-label">Education</p>
-        <h2 className="section-title">Where I Studied</h2>
+        <p className="section-label">{t({ en: "Education", fr: "Formation" })}</p>
+        <h2 className="section-title">{t({ en: "Where I Studied", fr: "Mes études" })}</h2>
       </Reveal>
 
       <div className="education-grid">
@@ -16,18 +19,15 @@ function Education() {
           <Reveal key={item.school} delay={index * 0.15}>
             <article className="card education-card">
               <div className="school-logo">
-                {item.logo ? (
-                  <img
-                    src={`${import.meta.env.BASE_URL}${item.logo}`}
-                    alt={`${item.school} logo`}
-                  />
-                ) : (
-                  <GraduationCap size={28} aria-hidden="true" />
-                )}
+                <Picture
+                  file={item.logo}
+                  alt={`${item.school} logo`}
+                  fallback={<GraduationCap size={28} aria-hidden="true" />}
+                />
               </div>
               <h3>{item.school}</h3>
-              <p className="school-period">{item.period}</p>
-              <p className="text-muted">{item.major}</p>
+              <p className="school-period">{t(item.period)}</p>
+              <p className="text-muted">{t(item.major)}</p>
             </article>
           </Reveal>
         ))}

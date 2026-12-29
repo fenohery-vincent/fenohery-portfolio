@@ -10,6 +10,7 @@
   position: absolute;
   border-radius: 50%;
   filter: blur(60px);
+  opacity: 0.45;
 }
 
 .shape-one {

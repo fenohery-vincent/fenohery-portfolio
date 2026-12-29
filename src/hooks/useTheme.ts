@@ -1,4 +1,5 @@
-import { useLayoutEffect, useState } from "react"
+import { useLayoutEffect, useState } from 'react'
+
 type Theme = 'light' | 'dark'
 
 // Read the saved choice. Light is the default.

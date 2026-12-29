@@ -42,8 +42,9 @@ function Typewriter({ words }: { words: string[] }) {
       ))}
 
       <span aria-hidden="true">
-      <span style={{ color: 'var(--violet)' }}>
-  {reduceMotion ? word : word.slice(0, length)} </span>
+        <span style={{ color: 'var(--violet)' }}>
+          {reduceMotion ? word : word.slice(0, length)}
+        </span>
         <span className="cursor" />
       </span>
     </span>

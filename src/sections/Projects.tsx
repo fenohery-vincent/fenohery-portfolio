@@ -1,29 +1,38 @@
 import { ArrowUpRight } from 'lucide-react'
 import { SiGithub } from '@icons-pack/react-simple-icons'
+import { useLanguage } from '../hooks/language'
+import Picture from '../components/Picture'
 import Reveal from '../components/Reveal'
 import { projects } from '../data/projects'
 import './Projects.css'
 
 function Projects() {
+  const { t } = useLanguage()
   return (
     <section id="projects" className="container section">
       <Reveal>
-        <p className="section-label">Projects</p>
-        <h2 className="section-title">Selected Projects</h2>
+        <p className="section-label">{t({ en: "Projects", fr: "Projets" })}</p>
+        <h2 className="section-title">{t({ en: "Selected Projects", fr: "Projets sélectionnés" })}</h2>
       </Reveal>
 
       <div className="projects-grid">
         {projects.map((project, index) => (
-          <Reveal key={project.name} delay={index * 0.15}>
+          <Reveal key={project.image} delay={index * 0.15}>
             <article className="card project-card">
               <div className="project-image">
-                <img src={project.image} alt={`Preview of ${project.name}`} />
+                <Picture
+                  file={project.image}
+                  alt={t(project.name)}
+                  fallback={
+                    <div className="picture-missing">{project.image}</div>
+                  }
+                />
               </div>
 
               <div className="project-body">
-                <p className="project-date">{project.date}</p>
-                <h3>{project.name}</h3>
-                <p className="text-muted">{project.description}</p>
+                <p className="project-date">{t(project.date)}</p>
+                <h3>{t(project.name)}</h3>
+                <p className="text-muted">{t(project.description)}</p>
 
                 <ul className="project-tags">
                   {project.technologies.map((tech) => (
@@ -49,7 +58,8 @@ function Projects() {
                       rel="noreferrer"
                       className="btn btn-primary"
                     >
-                      Live Site <ArrowUpRight size={16} className="arrow" />
+                      {t({ en: "Live Site", fr: "Voir le site" })}{' '}
+                      <ArrowUpRight size={16} className="arrow" />
                     </a>
                   )}
                 </div>

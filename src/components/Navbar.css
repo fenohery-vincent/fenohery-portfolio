@@ -29,14 +29,12 @@
 .brand-logo {
   display: grid;
   place-items: center;
-  width: 10%;
-  height: 10%;
+  width: 42px;
+  height: 42px;
   border-radius: 14px;
   background: var(--lavender);
   color: var(--text);
   font-weight: 800;
-  object-fit: contain;
-  display: block;
 }
 
 .brand-name,

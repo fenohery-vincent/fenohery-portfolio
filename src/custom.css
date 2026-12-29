@@ -1,17 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap");
-
 /* ---- Coding style font ---- */
-body {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-}
-
 h1 {
   letter-spacing: -0.03em;
 }
 
-/* ---- Menu items grow when you point at them ---- */
 .nav-link {
   padding-inline: 0.5rem;
+}
+
+/* ---- Menu items grow when you point at them ---- */
+.nav-link {
   transition:
     scale 0.2s,
     color 0.2s,
@@ -100,30 +97,100 @@ textarea {
   transition: opacity 0.2s;
 }
 
-/* ---- Social logo buttons ---- */
-.social-links {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
-
-.social-links a {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: var(--lavender);
-  color: var(--violet);
-  transition: transform 0.2s;
-}
-
-.social-links a:hover {
-  transform: translateY(-4px) scale(1.1);
-}
-
 /* Keep the hero buttons clickable */
 .hero-buttons {
   position: relative;
   z-index: 5;
+}
+
+/* ---- Language switch ---- */
+.lang-switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.lang-switch button {
+  padding: 0.25rem 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.lang-switch button.active {
+  background: var(--lavender);
+  color: var(--violet);
+}
+
+/* A little more room in the menu bar for French words */
+.navbar.container {
+  width: min(1240px, 100% - 1rem);
+}
+
+.nav-link {
+  font-size: 0.76rem;
+  padding-inline: 0.4rem;
+}
+
+@media (max-width: 560px) {
+  .brand-name {
+    font-size: 0.72rem;
+  }
+
+  .nav-actions {
+    gap: 0.25rem;
+  }
+
+  .icon-button {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-name {
+    display: none;
+  }
+}
+
+/* ---- Your pictures ---- */
+.brand-logo {
+  overflow: hidden;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.school-logo:has(img),
+.org-logo:has(img) {
+  background: white;
+}
+
+.portrait-missing,
+.picture-missing {
+  display: grid;
+  place-items: center;
+  background: var(--lavender);
+  font-weight: 700;
+}
+
+.portrait-missing {
+  aspect-ratio: 5 / 6;
+}
+
+.picture-missing {
+  aspect-ratio: 16 / 10;
+}
+
+span.contact-place {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }

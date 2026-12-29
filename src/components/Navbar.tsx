@@ -2,11 +2,14 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
 import { navLinks, profile } from '../data/portfolio'
+import { useLanguage } from '../hooks/language'
 import { useTheme } from '../hooks/useTheme'
+import Picture from './Picture'
 import './Navbar.css'
 
 function Navbar() {
   const { theme, toggleTheme } = useTheme()
+  const { lang, setLang, t } = useLanguage()
   const [active, setActive] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -32,7 +35,7 @@ function Navbar() {
     return () => window.removeEventListener('scroll', updateActive)
   }, [])
 
-    // Close the mobile menu with the Escape key
+  // Close the mobile menu with the Escape key
   useEffect(() => {
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key === 'Escape') setMenuOpen(false)
@@ -41,6 +44,7 @@ function Navbar() {
     window.addEventListener('keydown', closeOnEscape)
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [])
+
   return (
     <motion.header
       className="navbar container"
@@ -51,13 +55,11 @@ function Navbar() {
     >
       <a href="#home" className="brand">
         <span className="brand-logo">
-          <img src={`${import.meta.env.BASE_URL}${profile.brandLogo}`}
-    alt="FV logo"
-  />
+          <Picture file={profile.logo} alt="" fallback={profile.initials} />
         </span>
         <span>
           <strong className="brand-name">{profile.name}</strong>
-          <small className="brand-subtitle">{profile.subtitle}</small>
+          <small className="brand-subtitle">{t(profile.subtitle)}</small>
         </span>
       </a>
 
@@ -77,7 +79,7 @@ function Navbar() {
                 {active === link.id && (
                   <motion.span layoutId="nav-pill" className="nav-pill" />
                 )}
-                <span className="nav-text">{link.label}</span>
+                <span className="nav-text">{t(link.label)}</span>
               </a>
             </li>
           ))}
@@ -85,6 +87,20 @@ function Navbar() {
       </nav>
 
       <div className="nav-actions">
+        <div className="lang-switch" role="group" aria-label="Language">
+          {(['en', 'fr'] as const).map((code) => (
+            <button
+              key={code}
+              type="button"
+              className={lang === code ? 'active' : ''}
+              aria-pressed={lang === code}
+              onClick={() => setLang(code)}
+            >
+              {code.toUpperCase()}
+            </button>
+          ))}
+        </div>
+
         <button
           type="button"
           className="icon-button"
@@ -106,7 +122,8 @@ function Navbar() {
         </button>
 
         <a href="#contact" className="btn btn-primary nav-cta">
-          Let's Connect <ArrowUpRight size={16} />
+          {t({ en: "Let's Connect", fr: 'Me contacter' })}{' '}
+          <ArrowUpRight size={16} />
         </a>
 
         <button

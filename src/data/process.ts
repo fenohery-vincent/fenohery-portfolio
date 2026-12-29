@@ -3,28 +3,43 @@ import { BookOpen, ClipboardList, Code, PenTool, RefreshCw } from 'lucide-react'
 // Add, remove or change steps here. Numbers update automatically.
 export const process = [
   {
-    title: 'Learn',
-    description: 'I study the basics and read documentation.',
+    title: { en: 'Learn', fr: 'Apprendre' },
+    description: {
+      en: 'I study the basics and read documentation.',
+      fr: 'J’étudie les bases et je lis la documentation.',
+    },
     icon: BookOpen,
   },
   {
-    title: 'Plan',
-    description: 'I write down the goal and the sections I need.',
+    title: { en: 'Plan', fr: 'Planifier' },
+    description: {
+      en: 'I write down the goal and the sections I need.',
+      fr: 'Je note l’objectif et les sections nécessaires.',
+    },
     icon: ClipboardList,
   },
   {
-    title: 'Design',
-    description: 'I sketch the layout before writing code.',
+    title: { en: 'Design', fr: 'Concevoir' },
+    description: {
+      en: 'I sketch the layout before writing code.',
+      fr: 'Je dessine la mise en page avant de coder.',
+    },
     icon: PenTool,
   },
   {
-    title: 'Build',
-    description: 'I code one small step at a time.',
+    title: { en: 'Build', fr: 'Construire' },
+    description: {
+      en: 'I code one small step at a time.',
+      fr: 'Je code une petite étape à la fois.',
+    },
     icon: Code,
   },
   {
-    title: 'Improve',
-    description: 'I test, fix errors and polish the result.',
+    title: { en: 'Improve', fr: 'Améliorer' },
+    description: {
+      en: 'I test, fix errors and polish the result.',
+      fr: 'Je teste, je corrige et je peaufine.',
+    },
     icon: RefreshCw,
   },
 ]

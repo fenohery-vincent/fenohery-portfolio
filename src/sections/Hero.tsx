@@ -7,6 +7,8 @@ import {
   type Variants,
 } from 'motion/react'
 import { ArrowUpRight, Download } from 'lucide-react'
+import Picture from '../components/Picture'
+import { useLanguage } from '../hooks/language'
 import Typewriter from '../components/Typewriter'
 import { profile } from '../data/portfolio'
 import './Hero.css'
@@ -23,6 +25,7 @@ const item: Variants = {
 }
 
 function Hero() {
+  const { lang, t } = useLanguage()
   const reduceMotion = useReducedMotion()
   const rotateX = useSpring(useMotionValue(0))
   const rotateY = useSpring(useMotionValue(0))
@@ -44,23 +47,26 @@ function Hero() {
     <section id="home" className="container section hero">
       <motion.div variants={group} initial="hidden" animate="show">
         <motion.p variants={item} className="section-label">
-          Hello, I'm
+          {t({ en: "Hello, I'm", fr: "Bonjour, je suis" })}
         </motion.p>
         <motion.h1 variants={item}>{profile.name}</motion.h1>
         <motion.p variants={item} className="hero-title">
-          <Typewriter words={profile.professions} />
+          <Typewriter key={lang} words={profile.professions[lang]} />
         </motion.p>
         <motion.p variants={item} className="hero-intro text-muted">
-          {profile.intro}
+          {t(profile.intro)}
         </motion.p>
 
         <motion.div variants={item} className="hero-buttons">
           <a
-  href="#projects"
-  className="btn btn-primary"
-  onClick={() => document.getElementById('projects')?.scrollIntoView()}
->
-            View My Projects <ArrowUpRight size={18} className="arrow" />
+            href="#projects"
+            className="btn btn-primary"
+            onClick={() =>
+              document.getElementById('projects')?.scrollIntoView()
+            }
+          >
+            {t({ en: "View My Projects", fr: "Voir mes projets" })}{' '}
+            <ArrowUpRight size={18} className="arrow" />
           </a>
 
           {profile.resumeFile ? (
@@ -69,11 +75,13 @@ function Hero() {
               download
               className="btn btn-secondary"
             >
-              Download My Resume <Download size={18} />
+              {t({ en: "Download My Resume", fr: "Télécharger mon CV" })}{' '}
+              <Download size={18} />
             </a>
           ) : (
             <button type="button" className="btn btn-secondary" disabled>
-              Resume coming soon <Download size={18} />
+              {t({ en: "Resume coming soon", fr: "CV bientôt disponible" })}{' '}
+              <Download size={18} />
             </button>
           )}
         </motion.div>
@@ -95,8 +103,11 @@ function Hero() {
             onPointerMove={handleMove}
             onPointerLeave={resetTilt}
           >
-            <img src={`${import.meta.env.BASE_URL}${profile.photo}`}
-  alt='Portrait of Fenohery Vincent'/>
+            <Picture
+              file={profile.photo}
+              alt={profile.name}
+              fallback={<div className="portrait-missing">me.jpg</div>}
+            />
           </motion.div>
         </motion.div>
       </motion.div>
